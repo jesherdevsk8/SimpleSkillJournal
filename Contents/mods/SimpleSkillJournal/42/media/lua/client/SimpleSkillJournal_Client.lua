@@ -79,7 +79,9 @@ end
 -- Resultado que chega do servidor (ou do proprio jogo, no solo) ao fim da barra.
 local function onServerCommand(module, command, args)
     if module ~= SSJ.MODULE then return end
-    local player = getPlayer()
+    -- solo com tela dividida: a mensagem vai para o jogador que usou o diario
+    local playerNum = args and tonumber(args.playerNum)
+    local player = (playerNum and getSpecificPlayer(playerNum)) or getPlayer()
     if not player then return end
 
     if command == "saved" then

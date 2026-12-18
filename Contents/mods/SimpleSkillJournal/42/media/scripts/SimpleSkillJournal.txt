@@ -12,7 +12,7 @@ module Base
     }
 
     /* Qualquer caneta, lapis ou marcador (tag base:write, nao gasta)
-       + um Diario (Diary1, Diary2 ou Journal, gasta) */
+       + um Diario, Journal, Caderno ou Bloco de notas (gasta) */
     craftRecipe SSJ_MakeSkillJournal
     {
         time = 150,
@@ -23,7 +23,7 @@ module Base
         inputs
         {
             item 1 tags[base:write] mode:keep,
-            item 1 [Base.Diary1;Base.Diary2;Base.Journal] mode:destroy,
+            item 1 [Base.Diary1;Base.Diary2;Base.Journal;Base.Notebook;Base.Notepad] mode:destroy,
         }
         outputs
         {

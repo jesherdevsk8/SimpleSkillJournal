@@ -8,7 +8,7 @@ Mod for **Project Zomboid Build 42**: save your skills in a Skill Journal and re
 
 ## Features
 
-- **Craft** the Skill Journal with any pen, pencil, marker or crayon + a Diary or Journal, next to any work surface (table, counter, big rock, stump table...).
+- **Craft** the Skill Journal with any pen, pencil, marker or crayon + a Diary, Journal, Notebook or Notepad, next to any work surface (table, counter, big rock, stump table...).
 - **Save** your skills (right-click the journal, near a work surface, with light). About 1 minute with the vanilla progress bar.
 - **Recover** after dying, with a new character. About 1 minute.
 - **Hover summary**: save date, days survived, recoveries left and every saved skill level.
@@ -27,7 +27,7 @@ Mod for **Project Zomboid Build 42**: save your skills in a Skill Journal and re
 
 Languages: English, Portuguese (BR). Other languages fall back to English.
 
-Current version: **1.0.0** - see [CHANGELOG.md](CHANGELOG.md).
+Current version: **1.1.0** - see [CHANGELOG.md](CHANGELOG.md).
 
 ## Repository layout
 
@@ -55,7 +55,11 @@ SimpleSkillJournal/
                 └── shared/Translate/{EN,PTBR}/             # texts
 ```
 
-Local development: `~/Zomboid/Workshop/SimpleSkillJournal` is a symlink to this folder, so the game loads and uploads it directly.
+Local development: this repository lives in `~/Zomboid/Workshop/SimpleSkillJournal`, so the game loads and uploads it directly. `~/github/SimpleSkillJournal` is a symlink to it, for editing and git.
+
+Do not do the reverse (Workshop folder as a symlink to the repo): Project Zomboid loads the Lua and translations through it but fails to load `media/scripts/*.txt`, so the item and recipe disappear. The game log (`~/Zomboid/console.txt`) shows a `FileNotFoundException` for `simpleskilljournal.txt`.
+
+Do not stay subscribed to the mod on the Workshop while developing: the downloaded copy has the same mod ID and can be loaded instead of the local one.
 
 ## Server setup
 
@@ -78,7 +82,7 @@ Mods=SimpleSkillJournal
 
 Mod para **Project Zomboid Build 42**: grave suas habilidades no Diario de Habilidades e recupere depois de morrer. Leve, estilo vanilla, funciona no **solo e no multiplayer**.
 
-- **Fabricar:** qualquer caneta, lapis, marcador ou giz de cera + Diario ou Journal, perto de qualquer superficie. Busque "diario" no menu de fabricacao.
+- **Fabricar:** qualquer caneta, lapis, marcador ou giz de cera + Diario, Journal, Caderno ou Bloco de notas, perto de qualquer superficie. Busque "diario" no menu de fabricacao.
 - **Gravar:** botao direito no diario, perto de uma superficie e com luz (~1 minuto).
 - **Recuperar:** depois de morrer, com o personagem novo (~1 minuto).
 - **Resumo:** passe o mouse no diario.

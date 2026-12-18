@@ -6,12 +6,19 @@ if isClient() then return end
 local SSJ = require "SimpleSkillJournal_Shared"
 
 local function sendResult(player, command, args)
+    args = args or {}
     if isServer() then
-        sendServerCommand(player, SSJ.MODULE, command, args or {})
+        sendServerCommand(player, SSJ.MODULE, command, args)
     else
-        -- solo: sendServerCommand nao entrega nada; manda direto para a interface
-        triggerEvent("OnServerCommand", SSJ.MODULE, command, args or {})
+        -- solo: sendServerCommand nao entrega nada; manda direto para a interface,
+        -- dizendo qual jogador local (tela dividida) deve receber a mensagem
+        args.playerNum = SSJ.playerSlot(player)
+        triggerEvent("OnServerCommand", SSJ.MODULE, command, args)
     end
+end
+
+local function syncItem(player, item)
+    if syncItemFields then syncItemFields(player, item) end
 end
 
 local function refreshItemName(item, md)
@@ -26,7 +33,7 @@ end
 local function removeJournal(player, item)
     local container = item:getContainer() or player:getInventory()
     container:Remove(item)
-    sendRemoveItemFromContainer(container, item)
+    if sendRemoveItemFromContainer then sendRemoveItemFromContainer(container, item) end
 end
 
 local function inInventory(player, item)
@@ -65,6 +72,7 @@ local function handleSave(player, item)
     local username, steamID = SSJ.accountIdentity(player)
     md[SSJ.KEY_OWNER_USER] = username
     md[SSJ.KEY_OWNER_STEAM] = steamID
+    md[SSJ.KEY_OWNER_SLOT] = SSJ.isSinglePlayer() and SSJ.playerSlot(player) or nil
     md[SSJ.KEY_USES_LEFT] = usesLeft
     md[SSJ.KEY_SAVED_CHAR] = SSJ.ensureCharID(player)
 
@@ -77,7 +85,7 @@ local function handleSave(player, item)
     md[SSJ.KEY_SAVED_DAYS] = math.floor((player:getHoursSurvived() or 0) / 24)
 
     refreshItemName(item, md)
-    syncItemFields(player, item)
+    syncItem(player, item)
     if player.flagForHotSave then player:flagForHotSave() end
 
     sendResult(player, "saved", { usesLeft = usesLeft, skills = savedCount })
@@ -119,7 +127,7 @@ local function handleRecover(player, item)
         removeJournal(player, item)
         destroyed = true
     else
-        syncItemFields(player, item)
+        syncItem(player, item)
     end
     if player.flagForHotSave then player:flagForHotSave() end
 
@@ -136,9 +144,18 @@ end
 SSJ_Server = {}
 function SSJ_Server.handle(player, mode, item)
     if not player then return end
+    local handler
     if mode == "save" then
-        handleSave(player, item)
+        handler = handleSave
     elseif mode == "recover" then
-        handleRecover(player, item)
+        handler = handleRecover
+    else
+        return
+    end
+    -- um erro aqui nao pode derrubar a acao nem deixar o jogador sem resposta
+    local ok, err = pcall(handler, player, item)
+    if not ok then
+        print("[SimpleSkillJournal] " .. tostring(mode) .. " failed: " .. tostring(err))
+        sendResult(player, "error", { code = "failed" })
     end
 end

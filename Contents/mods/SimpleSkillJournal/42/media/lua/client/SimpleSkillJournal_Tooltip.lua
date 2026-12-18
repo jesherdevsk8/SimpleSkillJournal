@@ -7,6 +7,18 @@ local SSJ = require "SimpleSkillJournal_Shared"
 local SKILLS_PER_LINE = 3
 local PAD = 6
 
+-- A data e gravada como "DD/MM/AAAA" (todas as versoes). Aqui ela e mostrada no
+-- formato do idioma: IGUI_SSJ_DateFormat recebe %1 = dia, %2 = mes, %3 = ano.
+local function formatDate(saved)
+    local d, m, y = tostring(saved):match("^(%d+)/(%d+)/(%d+)$")
+    if not d then return tostring(saved) end
+    local text = getText("IGUI_SSJ_DateFormat", d, m, y)
+    if type(text) ~= "string" or text:find("IGUI_SSJ_DateFormat", 1, true) then
+        return tostring(saved)
+    end
+    return text
+end
+
 local function buildLines(item)
     local md = item:getModData()
     local lines = {}
@@ -20,9 +32,9 @@ local function buildLines(item)
     local head = getText("IGUI_SSJ_TT_SavedYes")
     if date then
         if days then
-            head = getText("IGUI_SSJ_TT_SavedOnDays", tostring(date), tostring(days))
+            head = getText("IGUI_SSJ_TT_SavedOnDays", formatDate(date), tostring(days))
         else
-            head = getText("IGUI_SSJ_TT_SavedOn", tostring(date))
+            head = getText("IGUI_SSJ_TT_SavedOn", formatDate(date))
         end
     end
     table.insert(lines, { text = head, r = 0.5, g = 1, b = 0.5 })

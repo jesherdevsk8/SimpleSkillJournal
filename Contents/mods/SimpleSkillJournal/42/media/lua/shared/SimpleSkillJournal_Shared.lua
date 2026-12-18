@@ -8,6 +8,9 @@ SSJ.MAX_USES = 2
 -- modData do diario
 SSJ.KEY_OWNER_USER = "SSJ_OwnerUsername"
 SSJ.KEY_OWNER_STEAM = "SSJ_OwnerSteamID"
+-- solo com tela dividida: qual jogador local (0-3) gravou. Todos dividem a mesma
+-- conta Steam, entao sem isso o jogador 2 usaria o diario do jogador 1 (vivo).
+SSJ.KEY_OWNER_SLOT = "SSJ_OwnerSlot"
 SSJ.KEY_USES_LEFT = "SSJ_UsesLeft"
 SSJ.KEY_SAVED_XP = "SSJ_SavedXP"
 SSJ.KEY_SAVED_CHAR = "SSJ_SavedCharID"
@@ -24,7 +27,7 @@ SSJ.KEY_PLAYER_CHAR = "SSJ_CharID"
 -- codigos com mensagem (texto nos arquivos de traducao: IGUI_SSJ_Msg_<codigo>)
 SSJ.MESSAGES = {
     not_found = true, not_owner = true, no_snapshot = true, same_char = true,
-    no_diff = true, recover_first = true, no_progress = true,
+    no_diff = true, recover_first = true, no_progress = true, failed = true,
 }
 
 -- no_surface / no_light / depleted nao tem mensagem: a opcao de gravar nem aparece
@@ -107,13 +110,21 @@ function SSJ.isBound(md)
     return username ~= "" or steamID ~= ""
 end
 
+function SSJ.playerSlot(player)
+    local ok, num = pcall(function() return player:getPlayerNum() end)
+    return (ok and tonumber(num)) or 0
+end
+
 function SSJ.isOwner(player, md)
     local ownerUser, ownerSteam = SSJ.ownerFields(md)
     local playerUser, playerSteam = SSJ.accountIdentity(player)
     -- solo: o "username" e o nome do personagem e muda quando voce morre;
-    -- vale so a conta Steam (no solo e sempre a mesma pessoa no PC).
+    -- vale a conta Steam + o jogador local (tela dividida). Diarios gravados
+    -- antes da 1.1.0 nao tem o slot e continuam valendo para qualquer um.
     if SSJ.isSinglePlayer() then
-        return ownerSteam == playerSteam
+        if ownerSteam ~= playerSteam then return false end
+        local slot = tonumber(md[SSJ.KEY_OWNER_SLOT])
+        return slot == nil or slot == SSJ.playerSlot(player)
     end
     return ownerUser ~= "" and ownerSteam ~= "" and
         ownerUser == playerUser and ownerSteam == playerSteam
