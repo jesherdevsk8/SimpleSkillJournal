@@ -1,4 +1,5 @@
 version=1
+id=3857991180
 title=Simple Skill Journal
 description=[h1]Simple Skill Journal[/h1]
 description=A light, vanilla-style skill journal for Build 42. Works in singleplayer and multiplayer (server-authoritative).

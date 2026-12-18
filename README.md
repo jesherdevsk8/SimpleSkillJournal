@@ -59,7 +59,14 @@ Local development: `~/Zomboid/Workshop/SimpleSkillJournal` is a symlink to this 
 
 ## Server setup
 
-Add the Workshop ID to `WorkshopItems=` and `SimpleSkillJournal` to `Mods=` in the server `.ini`.
+Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3857991180
+
+In the server `.ini`:
+
+```ini
+WorkshopItems=3857991180
+Mods=SimpleSkillJournal
+```
 
 ## License
 
