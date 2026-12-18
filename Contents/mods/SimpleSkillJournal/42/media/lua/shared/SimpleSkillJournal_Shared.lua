@@ -34,10 +34,23 @@ function SSJ.message(code)
     return getText("IGUI_SSJ_Msg_" .. code)
 end
 
--- "Diario de Fulano" / "Fulano's Journal" (no idioma de quem roda o codigo)
+-- Texto traduzido, ou o padrao em ingles quando a traducao nao existe. No servidor
+-- dedicado os textos IGUI_ do mod nao sao carregados e getText devolve a chave.
+local function textOr(key, fallback, ...)
+    local ok, text = pcall(getText, key, ...)
+    if not ok or type(text) ~= "string" or text == "" or text:find(key, 1, true) then
+        return fallback
+    end
+    return text
+end
+
+-- "Diario de Fulano" / "Fulano's Journal" (no idioma de quem roda o codigo;
+-- no MP quem roda e o servidor, que fica no padrao em ingles)
 function SSJ.ownedName(username)
-    if type(username) ~= "string" or username == "" then username = getText("IGUI_SSJ_Survivor") end
-    return getText("IGUI_SSJ_OwnedName", username)
+    if type(username) ~= "string" or username == "" then
+        username = textOr("IGUI_SSJ_Survivor", "Survivor")
+    end
+    return textOr("IGUI_SSJ_OwnedName", username .. "'s Journal", username)
 end
 
 function SSJ.isJournal(item)

@@ -3,6 +3,10 @@
 Versions follow `MAJOR.MINOR.PATCH`: fixes bump PATCH (1.0.1), new features bump MINOR (1.1.0).
 Update `version`/`modversion` in both `mod.info` files on every release.
 
+## Unreleased
+
+- Fix: in multiplayer the crafted journal was named `IGUI_SSJ_OwnedName` instead of "<account>'s Journal". The dedicated server does not load the mod's UI texts, so the name now falls back to English there. Journals already crafted with the wrong name are renamed on the next save.
+
 ## 1.0.0 - 2026-12-17
 
 First public release.
