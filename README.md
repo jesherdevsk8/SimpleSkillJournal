@@ -61,6 +61,10 @@ Local development: `~/Zomboid/Workshop/SimpleSkillJournal` is a symlink to this 
 
 Add the Workshop ID to `WorkshopItems=` and `SimpleSkillJournal` to `Mods=` in the server `.ini`.
 
+## License
+
+[MIT](LICENSE). Project Zomboid and its assets belong to The Indie Stone; this license covers only this mod's own files.
+
 ---
 
 # Diario de Habilidades (PT-BR)
@@ -81,3 +85,7 @@ Mod para **Project Zomboid Build 42**: grave suas habilidades no Diario de Habil
 ## Autor
 
 Swamp Server
+
+## Licenca
+
+[MIT](LICENSE).

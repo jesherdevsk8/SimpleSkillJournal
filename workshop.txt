@@ -45,5 +45,6 @@ description=[*]ESC ou andar cancela: nada e gravado nem gasto.
 description=[/list]
 description=
 description=Mod ID: SimpleSkillJournal
+description=License: MIT
 tags=Build 42;Items;Multiplayer;QoL
 visibility=public
