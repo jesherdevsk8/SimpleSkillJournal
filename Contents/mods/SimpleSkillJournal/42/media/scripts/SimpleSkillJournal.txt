@@ -1,0 +1,33 @@
+module Base
+{
+    /* Diario de Habilidades: unico item que salva/recupera XP (SimpleSkillJournal) */
+    item SSJ_SkillJournal
+    {
+        DisplayCategory = Literature,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = Diary2,
+        StaticModel = Diary1_Open,
+        WorldStaticModel = Diary2,
+    }
+
+    /* Qualquer caneta, lapis ou marcador (tag base:write, nao gasta)
+       + um Diario (Diary1, Diary2 ou Journal, gasta) */
+    craftRecipe SSJ_MakeSkillJournal
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = AnySurfaceCraft,
+        category = Miscellaneous,
+        OnCreate = SSJ_Recipe.onCreate,
+        inputs
+        {
+            item 1 tags[base:write] mode:keep,
+            item 1 [Base.Diary1;Base.Diary2;Base.Journal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.SSJ_SkillJournal,
+        }
+    }
+}

@@ -1,0 +1,18 @@
+# Changelog
+
+Versions follow `MAJOR.MINOR.PATCH`: fixes bump PATCH (1.0.1), new features bump MINOR (1.1.0).
+Update `version`/`modversion` in both `mod.info` files on every release.
+
+## 1.0.0 - 2026-12-17
+
+First public release.
+
+- Skill Journal item and craft recipe (any writing tool + Diary/Journal, any work surface).
+- Save and recover skills with a ~60s vanilla progress bar (server-authoritative in MP).
+- 2 recoveries per journal, destroyed after the last one.
+- Recover only after death; journal bound to its owner.
+- Re-save only after gaining XP; new character must recover before saving over.
+- Profession/trait bonuses are not carried over.
+- Light and literacy required; Fast/Slow Reader change the duration.
+- Hover summary with date, recoveries left and saved skills.
+- English and Portuguese (BR) translations.
